@@ -6,6 +6,7 @@ import { services } from "@/data/services";
 import { blogPosts } from "@/data/blog";
 import { BUSINESS } from "@/data/business";
 import { logoAsset } from "@/assets/assets";
+import { Button } from "@/components/ui/button";
 
 const companyLinks = [
   { to: "/fleet", label: "Fleet service" },
@@ -60,7 +61,10 @@ const Header = () => {
         </div>
       </div>
       <header className="sticky top-0 z-50 border-b border-border bg-card/95 backdrop-blur-md">
-        <div className="section-shell relative flex min-h-[80px] items-center justify-between">
+        <div className="relative flex min-h-[80px] w-full items-center gap-5 px-4 sm:px-6">
+          <Link to="/" aria-label={`${BUSINESS.name} home`} className="shrink-0 rounded-md p-1 lg:border-r lg:border-border lg:pr-5">
+            <img src={logoAsset.url} alt="Sales & Service Tire & Suspension Inc. shield logo" width="68" height="68" className="h-[68px] w-[68px] object-contain" />
+          </Link>
           <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex">
             <div className="relative" onMouseEnter={() => setServicesOpen(true)} onMouseLeave={() => setServicesOpen(false)}>
               <button type="button" onClick={() => setServicesOpen(!servicesOpen)} aria-expanded={servicesOpen} className="flex min-h-11 items-center gap-1 text-sm font-medium text-foreground/75 hover:text-foreground">Services <ChevronDown className="h-3.5 w-3.5" /></button>
@@ -83,14 +87,10 @@ const Header = () => {
             <Link to="/about" className="flex min-h-11 items-center text-sm font-medium text-foreground/75 hover:text-foreground">About</Link>
           </nav>
 
-          <Link to="/" aria-label={`${BUSINESS.name} home`} className="absolute left-4 top-1/2 -translate-y-1/2 rounded-md bg-card p-1 sm:left-6 lg:hidden">
-            <img src={logoAsset.url} alt="Sales & Service Tire & Suspension Inc. shield logo" width="68" height="68" className="h-[68px] w-[68px] object-contain" />
-          </Link>
-
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
             <button type="button" onClick={() => setSearchOpen(!searchOpen)} aria-expanded={searchOpen} aria-label="Search services and guides" className="flex min-h-11 min-w-11 items-center justify-center rounded-md text-foreground/65 hover:bg-muted hover:text-foreground"><Search className="h-5 w-5" /></button>
-            <Link to="/book" className="button-primary hidden !min-h-10 !px-4 !py-2 sm:inline-flex lg:hidden"><CalendarDays className="h-4 w-4" />Book</Link>
             <button type="button" onClick={() => setMobileOpen(true)} aria-label="Open menu" className="flex min-h-11 min-w-11 items-center justify-center rounded-md text-foreground lg:hidden"><Menu className="h-6 w-6" /></button>
+            <Button asChild className="min-h-11"><Link to="/book"><CalendarDays className="h-4 w-4" />Book</Link></Button>
           </div>
         </div>
 

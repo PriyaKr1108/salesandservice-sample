@@ -9,5 +9,5 @@
 - [x] Test content guardrails and core user flows in the browser
 - [x] Build both email appointment requests and direct phone booking (user chose both)
 - [x] Remove the "404 · /blog/:slug" path label from the missing-page view everywhere
-- [x] Add a fixed left-edge rail holding the shield logo and the booking call-to-action
+- [x] Place the shield logo at the far left of the top bar and Book at the far right, replacing the side rail
 - [x] Add the appointment form and click-to-call option directly on the homepage

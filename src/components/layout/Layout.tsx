@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Header from "./Header";
-import SideRail from "./SideRail";
 import Footer from "./Footer";
 
 const Layout = ({ children }: { children: React.ReactNode }) => {
@@ -12,8 +11,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   }, [pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col lg:pl-[76px]">
-      <SideRail />
+    <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />
