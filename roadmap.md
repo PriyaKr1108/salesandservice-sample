@@ -10,3 +10,4 @@
 - [x] Build both email appointment requests and direct phone booking (user chose both)
 - [x] Remove the "404 · /blog/:slug" path label from the missing-page view everywhere
 - [x] Add a fixed left-edge rail holding the shield logo and the booking call-to-action
+- [x] Add the appointment form and click-to-call option directly on the homepage

@@ -7,6 +7,8 @@ import Seo from "@/components/Seo";
 import ServiceCard from "@/components/ServiceCard";
 import BlogCard from "@/components/BlogCard";
 import CtaSection from "@/components/CtaSection";
+import AppointmentForm from "@/components/AppointmentForm";
+import { Button } from "@/components/ui/button";
 import { getImage, logoAsset } from "@/assets/assets";
 import { homeHeroSlides } from "@/data/home";
 import { services } from "@/data/services";
@@ -37,7 +39,7 @@ const Index = () => {
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-primary-foreground/65">{current.eyebrow}</p>
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold leading-[0.98] tracking-tight text-primary-foreground">{current.title}</h1>
             <p className="mt-4 max-w-xl text-sm md:text-base leading-relaxed text-primary-foreground/80">{current.text}</p>
-            <div className="mt-6 flex flex-wrap gap-3"><Link to="/book" className="button-light">Request appointment <ArrowRight className="h-4 w-4" /></Link><a href={BUSINESS.phoneHref} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-primary-foreground/45 px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary-foreground/10"><Phone className="h-4 w-4" />Call {BUSINESS.phoneDisplay}</a></div>
+            <div className="mt-6 flex flex-wrap gap-3"><Button asChild size="lg" className="bg-primary-foreground text-foreground hover:bg-primary-foreground/90"><a href="#appointment">Request appointment <ArrowRight className="h-4 w-4" /></a></Button><Button asChild variant="outline" size="lg" className="border-primary-foreground/45 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"><a href={BUSINESS.phoneHref}><Phone className="h-4 w-4" />Call {BUSINESS.phoneDisplay}</a></Button></div>
           </motion.div>
         </div>
         <div className="section-shell absolute inset-x-0 bottom-4 flex items-center justify-between">
@@ -51,6 +53,13 @@ const Index = () => {
           <a href={BUSINESS.mapUrl} target="_blank" rel="noreferrer" className="flex items-center gap-4 py-5 sm:pr-5"><Star className="h-6 w-6 text-primary" /><span><strong className="block text-sm">4.6 on Google</strong><span className="text-xs text-muted-foreground">120 reviews · checked Dec 2026</span></span></a>
           <div className="flex items-center gap-4 py-5 sm:px-5"><ShieldCheck className="h-6 w-6 text-primary" /><span><strong className="block text-sm">50+ years in Detroit</strong><span className="text-xs text-muted-foreground">Locally and family operated</span></span></div>
           <div className="flex items-center gap-4 py-5 sm:pl-5"><Truck className="h-6 w-6 text-primary" /><span><strong className="block text-sm">24-hour semi tire service</strong><span className="text-xs text-muted-foreground">Road calls confirmed by phone</span></span></div>
+        </div>
+      </section>
+
+      <section id="appointment" className="scroll-mt-28 border-b border-border bg-earth-cream" aria-labelledby="appointment-title">
+        <div className="section-shell section-pad">
+          <div className="mb-8"><h2 id="appointment-title" className="display-title text-3xl md:text-4xl">Request an appointment</h2><p className="mt-3 text-sm text-muted-foreground">Tell us what your vehicle needs, or call {BUSINESS.phoneDisplay}.</p></div>
+          <AppointmentForm />
         </div>
       </section>
 
