@@ -8,3 +8,4 @@
 - [x] Add route metadata, structured data, sitemap, and favicon
 - [x] Test content guardrails and core user flows in the browser
 - [x] Build both email appointment requests and direct phone booking (user chose both)
+- [x] Remove the "404 · /blog/:slug" path label from the missing-page view everywhere
