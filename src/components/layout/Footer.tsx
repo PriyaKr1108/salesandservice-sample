@@ -1,77 +1,42 @@
 import { Link } from "react-router-dom";
-import { Instagram, Facebook, Youtube } from "lucide-react";
-import { products } from "@/data/products";
+import { Facebook, MapPin, Phone, Mail, Clock } from "lucide-react";
+import { BUSINESS } from "@/data/business";
+import { services } from "@/data/services";
+import { logoAsset } from "@/assets/assets";
 
-const Footer = () => {
-  return (
-    <footer className="bg-earth-dark text-primary-foreground/70">
-      <div className="max-w-7xl mx-auto px-4 md:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-          {/* About */}
-          <div>
-            <span className="font-display text-xl font-bold text-primary-foreground italic block mb-4">
-              We Are Travellers
-            </span>
-            <p className="text-xs leading-relaxed text-primary-foreground/50">
-              At We Are Travellers, we share travel stories, practical tips, and inspiration for your next adventure. After years of exploring the world, we created this platform to help fellow travelers discover the beauty our planet has to offer.
-            </p>
-            <div className="flex gap-3 mt-4">
-              {[Instagram, Facebook, Youtube].map((Icon, i) => (
-                <a key={i} href="#" className="w-8 h-8 rounded-full bg-primary-foreground/10 flex items-center justify-center hover:bg-primary/30 transition text-primary-foreground/50 hover:text-primary-foreground">
-                  <Icon className="w-4 h-4" />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h4 className="font-display font-bold text-primary-foreground mb-4 text-sm">Contact & Connect</h4>
-            <p className="text-xs text-primary-foreground/50 mb-2">
-              Have a question or want to collaborate?
-            </p>
-            <p className="text-xs text-primary-foreground/50">
-              We Are Travellers is open for collaborations and sponsored content. Feel free to reach out!
-            </p>
-          </div>
-
-          {/* Latest tips */}
-          <div>
-            <h4 className="font-display font-bold text-primary-foreground mb-4 text-sm">Latest Tips</h4>
-            <ul className="space-y-2">
-              {["Accommodation tips", "Travel guides", "Attractions", "Road trips", "Food & Culture"].map((cat) => (
-                <li key={cat}>
-                  <Link to="/destinations" className="text-xs text-primary-foreground/40 hover:text-primary transition">
-                    {cat}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Products */}
-          <div>
-            <h4 className="font-display font-bold text-primary-foreground mb-4 text-sm">Our Travel Guides</h4>
-            <div className="space-y-2">
-              {products.map((product) => (
-                <Link key={product.id} to={`/shop/${product.id}`} className="flex items-center gap-3 bg-primary-foreground/5 rounded-md p-2 hover:bg-primary-foreground/10 transition">
-                  <img src={product.image} alt={product.name} className="w-10 h-10 rounded object-cover" loading="lazy" />
-                  <div>
-                    <p className="text-xs font-medium text-primary-foreground/80">{product.name}</p>
-                    <p className="text-[10px] text-primary">€{product.price.toFixed(2)}</p>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
+const Footer = () => (
+  <footer className="bg-earth-dark text-primary-foreground">
+    <div className="section-shell py-14 md:py-16">
+      <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.15fr_1fr_0.8fr_1.2fr]">
+        <div>
+          <Link to="/" className="inline-block rounded-lg bg-card p-2"><img src={logoAsset.url} alt={BUSINESS.name} width="112" height="112" className="h-28 w-28 object-contain" loading="lazy" /></Link>
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-primary-foreground/65">Family-operated auto, truck, and tire care on Van Dyke for more than 50 years.</p>
+          <a href={BUSINESS.facebookUrl} target="_blank" rel="noreferrer" aria-label="Sales & Service on Facebook" className="mt-5 flex min-h-11 min-w-11 items-center justify-center rounded-full bg-primary-foreground/10 text-primary-foreground/70 transition hover:bg-primary hover:text-primary-foreground"><Facebook className="h-5 w-5" /></a>
         </div>
-
-        <div className="mt-12 pt-8 border-t border-primary-foreground/10 text-center">
-          <p className="text-[10px] text-primary-foreground/30 tracking-wide">© 2025 We Are Travellers. All rights reserved.</p>
+        <div>
+          <h2 className="font-display text-xl font-semibold">Services</h2>
+          <ul className="mt-4 space-y-1">{services.map((service) => <li key={service.slug}><Link to={service.path} className="flex min-h-8 items-center text-sm text-primary-foreground/60 hover:text-primary-foreground">{service.name}</Link></li>)}</ul>
+        </div>
+        <div>
+          <h2 className="font-display text-xl font-semibold">Explore</h2>
+          <ul className="mt-4 space-y-1">{[{ to: "/fleet", label: "Fleet service" }, { to: "/roadside-assistance", label: "Roadside assistance" }, { to: "/membership", label: "Membership" }, { to: "/blog", label: "Blog" }, { to: "/about", label: "About us" }, { to: "/reviews", label: "Reviews" }, { to: "/book", label: "Book appointment" }].map((link) => <li key={link.to}><Link to={link.to} className="flex min-h-8 items-center text-sm text-primary-foreground/60 hover:text-primary-foreground">{link.label}</Link></li>)}</ul>
+        </div>
+        <div>
+          <h2 className="font-display text-xl font-semibold">Visit or call</h2>
+          <div className="mt-4 space-y-3 text-sm text-primary-foreground/65">
+            <a href={BUSINESS.directionsUrl} target="_blank" rel="noreferrer" className="flex items-start gap-3 hover:text-primary-foreground"><MapPin className="mt-0.5 h-4 w-4 shrink-0" /><span>{BUSINESS.address}</span></a>
+            <a href={BUSINESS.phoneHref} className="flex items-center gap-3 hover:text-primary-foreground"><Phone className="h-4 w-4" />{BUSINESS.phoneDisplay}</a>
+            <a href={`mailto:${BUSINESS.email}`} className="flex items-center gap-3 break-all hover:text-primary-foreground"><Mail className="h-4 w-4 shrink-0" />{BUSINESS.email}</a>
+            <p className="flex items-start gap-3"><Clock className="mt-0.5 h-4 w-4" /><span>Mon–Fri: 9 AM–5 PM<br />Sat–Sun: Closed</span></p>
+          </div>
         </div>
       </div>
-    </footer>
-  );
-};
+      <div className="mt-12 flex flex-col gap-3 border-t border-primary-foreground/15 pt-6 text-xs text-primary-foreground/45 sm:flex-row sm:items-center sm:justify-between">
+        <p>© 2026 {BUSINESS.name} All rights reserved.</p>
+        <p>24-hour road service for semi-truck tire repairs. Call for availability.</p>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;

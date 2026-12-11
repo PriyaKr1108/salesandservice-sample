@@ -1,252 +1,134 @@
-import { useState, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Search, Menu, X, ShoppingCart, ChevronDown, MapPin, FileText } from "lucide-react";
-import { continents, getAllArticles, type Article, type Country, type Continent } from "@/data/destinations";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { Search, Menu, X, ChevronDown, MapPin, FileText, Phone, CalendarDays, Clock } from "lucide-react";
+import { services } from "@/data/services";
+import { blogPosts } from "@/data/blog";
+import { BUSINESS } from "@/data/business";
+import { logoAsset } from "@/assets/assets";
+
+const companyLinks = [
+  { to: "/fleet", label: "Fleet service" },
+  { to: "/roadside-assistance", label: "Roadside assistance" },
+  { to: "/membership", label: "Maintenance membership" },
+  { to: "/reviews", label: "Reviews" },
+  { to: "/contact", label: "Contact" },
+];
 
 const Header = () => {
-  const [megaMenuOpen, setMegaMenuOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [query, setQuery] = useState("");
   const navigate = useNavigate();
 
-  const allArticles = useMemo(() => getAllArticles(), []);
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [mobileOpen]);
 
-  const searchResults = useMemo(() => {
-    const q = searchQuery.toLowerCase().trim();
-    if (!q) return { articles: [], destinations: [] };
+  useEffect(() => {
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { setSearchOpen(false); setMobileOpen(false); setServicesOpen(false); setMoreOpen(false); }
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, []);
 
-    const matchedArticles = allArticles
-      .filter(a => a.title.toLowerCase().includes(q) || a.excerpt.toLowerCase().includes(q) || a.category.toLowerCase().includes(q))
-      .slice(0, 5);
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return { services: [], posts: [] };
+    return {
+      services: services.filter((s) => `${s.name} ${s.primaryKeyword} ${s.heroText}`.toLowerCase().includes(q)).slice(0, 4),
+      posts: blogPosts.filter((p) => `${p.title} ${p.excerpt} ${p.category} ${p.primaryKeyword}`.toLowerCase().includes(q)).slice(0, 4),
+    };
+  }, [query]);
 
-    const matchedDestinations: { country: Country; continent: Continent }[] = [];
-    for (const continent of continents) {
-      for (const country of continent.countries) {
-        if (country.name.toLowerCase().includes(q) || continent.name.toLowerCase().includes(q)) {
-          matchedDestinations.push({ country, continent });
-        }
-      }
-    }
-
-    return { articles: matchedArticles, destinations: matchedDestinations.slice(0, 5) };
-  }, [searchQuery, allArticles]);
-
-  const handleResultClick = () => {
-    setSearchOpen(false);
-    setSearchQuery("");
-  };
+  const closeSearch = () => { setSearchOpen(false); setQuery(""); };
+  const go = (to: string) => { closeSearch(); setMobileOpen(false); navigate(to); };
 
   return (
-    <header className="sticky top-0 z-50 bg-card/95 backdrop-blur-sm border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 md:px-6 py-3 flex items-center justify-between">
-        {/* Left nav */}
-        <nav className="hidden md:flex items-center gap-6">
-          <div
-            className="relative"
-            onMouseEnter={() => setMegaMenuOpen(true)}
-            onMouseLeave={() => setMegaMenuOpen(false)}
-          >
-            <button className="flex items-center gap-1 text-sm text-foreground/70 hover:text-foreground transition font-medium tracking-wide">
-              Destinations <ChevronDown className="w-3.5 h-3.5" />
-            </button>
-            <AnimatePresence>
-              {megaMenuOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: -4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.15 }}
-                  className="absolute top-full left-1/2 -translate-x-1/2 w-[90vw] max-w-5xl bg-card shadow-xl rounded-lg border border-border mt-2 p-8"
-                >
-                  <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-6">
-                    {continents.map((continent) => (
-                      <div key={continent.slug}>
-                        <Link
-                          to={`/destinations/${continent.slug}`}
-                          className="font-display font-bold text-foreground text-sm mb-3 block hover:text-primary transition"
-                        >
-                          {continent.name}
-                        </Link>
-                        <ul className="space-y-1.5">
-                          {continent.countries.slice(0, 5).map((country) => (
-                            <li key={country.slug}>
-                              <Link
-                                to={`/destinations/${continent.slug}/${country.slug}`}
-                                className="text-xs text-muted-foreground hover:text-primary transition"
-                              >
-                                {country.name}
-                              </Link>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+    <>
+      <div className="bg-earth-dark text-primary-foreground">
+        <div className="section-shell flex min-h-9 items-center justify-between gap-4 py-1 text-[11px]">
+          <a href={BUSINESS.directionsUrl} target="_blank" rel="noreferrer" className="flex min-h-8 items-center gap-1.5 text-primary-foreground/75 hover:text-primary-foreground"><MapPin className="h-3.5 w-3.5" /><span className="hidden sm:inline">{BUSINESS.address}</span><span className="sm:hidden">Van Dyke Ave, Detroit</span></a>
+          <div className="flex items-center gap-4">
+            <span className="hidden items-center gap-1.5 text-primary-foreground/65 md:flex"><Clock className="h-3.5 w-3.5" />Mon–Fri, 9–5</span>
+            <a href={BUSINESS.phoneHref} className="flex min-h-8 items-center gap-1.5 font-semibold"><Phone className="h-3.5 w-3.5" />{BUSINESS.phoneDisplay}</a>
           </div>
-          <Link to="/routes" className="text-sm text-foreground/70 hover:text-foreground transition font-medium tracking-wide">
-            Travel Routes
-          </Link>
-          <Link to="/shop" className="text-sm text-foreground/70 hover:text-foreground transition font-medium tracking-wide">
-            Shop
-          </Link>
-        </nav>
-
-        {/* Center Logo */}
-        <Link to="/" className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center">
-          <span className="font-display text-2xl md:text-3xl font-bold text-foreground tracking-tight italic">
-            We Are Travellers
-          </span>
-        </Link>
-
-        {/* Right side */}
-        <div className="flex items-center gap-2 ml-auto">
-          <button
-            onClick={() => setSearchOpen(!searchOpen)}
-            className="p-2 text-foreground/60 hover:text-foreground transition"
-            aria-label="Search"
-          >
-            <Search className="w-4 h-4" />
-          </button>
-          <span className="text-foreground/60 text-sm hidden md:inline">Search</span>
-          <button className="p-2 text-foreground/60 hover:text-foreground transition relative ml-2" aria-label="Cart">
-            <ShoppingCart className="w-4 h-4" />
-          </button>
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-foreground/60"
-            aria-label="Menu"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
         </div>
       </div>
-
-      {/* Search overlay */}
-      <AnimatePresence>
-        {searchOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t border-border"
-          >
-            <div className="max-w-7xl mx-auto px-6 py-4">
-              <div className="flex items-center bg-muted rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-ring">
-                <input
-                  type="text"
-                  placeholder="Search..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="flex-1 bg-transparent pl-0 px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none text-sm"
-                  autoFocus
-                />
-                <button className="px-4 py-3 text-muted-foreground hover:text-foreground transition" aria-label="Search">
-                  <Search className="w-4 h-4" />
-                </button>
-              </div>
-
-              {/* Search results */}
-              {searchQuery.trim().length > 0 && (
-                <div className="mt-4 space-y-4 max-h-80 overflow-y-auto">
-                  {searchResults.destinations.length > 0 && (
-                    <div>
-                      <p className="text-[10px] uppercase tracking-[0.2em] font-semibold text-muted-foreground mb-2">Destinations</p>
-                      <div className="space-y-1">
-                        {searchResults.destinations.map(({ country, continent }) => (
-                          <Link
-                            key={`${continent.slug}-${country.slug}`}
-                            to={`/destinations/${continent.slug}/${country.slug}`}
-                            onClick={handleResultClick}
-                            className="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-muted/80 transition group"
-                          >
-                            <MapPin className="w-4 h-4 text-primary shrink-0" />
-                            <div>
-                              <span className="text-sm font-medium text-foreground group-hover:text-primary transition">{country.name}</span>
-                              <span className="text-xs text-muted-foreground ml-2">{continent.name}</span>
-                            </div>
-                          </Link>
-                        ))}
-                      </div>
+      <header className="sticky top-0 z-50 border-b border-border bg-card/95 backdrop-blur-md">
+        <div className="section-shell relative flex min-h-[80px] items-center justify-between">
+          <nav aria-label="Main navigation" className="hidden items-center gap-5 lg:flex">
+            <div className="relative" onMouseEnter={() => setServicesOpen(true)} onMouseLeave={() => setServicesOpen(false)}>
+              <button type="button" onClick={() => setServicesOpen(!servicesOpen)} aria-expanded={servicesOpen} className="flex min-h-11 items-center gap-1 text-sm font-medium text-foreground/75 hover:text-foreground">Services <ChevronDown className="h-3.5 w-3.5" /></button>
+              <AnimatePresence>
+                {servicesOpen && (
+                  <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="absolute left-0 top-full w-[680px] max-w-[80vw] rounded-lg border border-border bg-card p-6 shadow-xl">
+                    <div className="grid grid-cols-2 gap-x-7 gap-y-2">
+                      {services.map((service) => <Link key={service.slug} to={service.path} onClick={() => setServicesOpen(false)} className="rounded-md px-3 py-2.5 hover:bg-muted"><span className="block text-sm font-semibold text-foreground">{service.name}</span><span className="mt-0.5 block text-xs text-muted-foreground">Detroit service on Van Dyke</span></Link>)}
                     </div>
-                  )}
-
-                  {searchResults.articles.length > 0 && (
-                    <div>
-                      <p className="text-[10px] uppercase tracking-[0.2em] font-semibold text-muted-foreground mb-2">Articles</p>
-                      <div className="space-y-1">
-                        {searchResults.articles.map((article) => (
-                          <Link
-                            key={article.id}
-                            to={`/article/${article.id}`}
-                            onClick={handleResultClick}
-                            className="flex items-center gap-3 px-3 py-2.5 rounded-md hover:bg-muted/80 transition group"
-                          >
-                            <FileText className="w-4 h-4 text-primary shrink-0" />
-                            <div className="min-w-0">
-                              <span className="text-sm font-medium text-foreground group-hover:text-primary transition line-clamp-1">{article.title}</span>
-                              <span className="text-xs text-muted-foreground ml-2">{article.category}</span>
-                            </div>
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {searchResults.articles.length === 0 && searchResults.destinations.length === 0 && (
-                    <p className="text-sm text-muted-foreground text-center py-4">No results found for "{searchQuery}"</p>
-                  )}
-                </div>
-              )}
+                    <Link to="/services" onClick={() => setServicesOpen(false)} className="mt-4 inline-flex min-h-11 items-center border-t border-border pt-3 text-sm font-semibold text-primary">View all services</Link>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <div className="relative" onMouseEnter={() => setMoreOpen(true)} onMouseLeave={() => setMoreOpen(false)}>
+              <button type="button" onClick={() => setMoreOpen(!moreOpen)} aria-expanded={moreOpen} className="flex min-h-11 items-center gap-1 text-sm font-medium text-foreground/75 hover:text-foreground">More <ChevronDown className="h-3.5 w-3.5" /></button>
+              <AnimatePresence>{moreOpen && <motion.div initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="absolute left-0 top-full w-64 rounded-lg border border-border bg-card p-3 shadow-xl">{companyLinks.map((link) => <Link key={link.to} to={link.to} onClick={() => setMoreOpen(false)} className="block rounded-md px-3 py-2.5 text-sm text-foreground/75 hover:bg-muted hover:text-primary">{link.label}</Link>)}</motion.div>}</AnimatePresence>
+            </div>
+            <Link to="/blog" className="flex min-h-11 items-center text-sm font-medium text-foreground/75 hover:text-foreground">Blog</Link>
+            <Link to="/about" className="flex min-h-11 items-center text-sm font-medium text-foreground/75 hover:text-foreground">About</Link>
+          </nav>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed inset-y-0 right-0 w-80 bg-card shadow-2xl z-50 overflow-y-auto p-6 md:hidden"
-          >
-            <button onClick={() => setMobileMenuOpen(false)} className="absolute top-4 right-4">
-              <X className="w-6 h-6 text-muted-foreground" />
-            </button>
-            <nav className="mt-12 space-y-6">
-              <Link to="/destinations" onClick={() => setMobileMenuOpen(false)} className="block text-lg font-display font-bold text-foreground">
-                All Destinations
-              </Link>
-              {continents.map((c) => (
-                <div key={c.slug}>
-                  <Link to={`/destinations/${c.slug}`} onClick={() => setMobileMenuOpen(false)} className="block text-xs font-bold text-muted-foreground uppercase tracking-wide mb-2">
-                    {c.name}
-                  </Link>
-                  <ul className="space-y-1 ml-2">
-                    {c.countries.slice(0, 4).map((country) => (
-                      <li key={country.slug}>
-                        <Link to={`/destinations/${c.slug}/${country.slug}`} onClick={() => setMobileMenuOpen(false)} className="text-sm text-muted-foreground hover:text-primary">
-                          {country.name}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+          <Link to="/" aria-label={`${BUSINESS.name} home`} className="absolute left-4 top-1/2 -translate-y-1/2 rounded-md bg-card p-1 sm:left-6 lg:left-1/2 lg:-translate-x-1/2">
+            <img src={logoAsset.url} alt="Sales & Service Tire & Suspension Inc. shield logo" width="68" height="68" className="h-[68px] w-[68px] object-contain" />
+          </Link>
+
+          <div className="ml-auto flex items-center gap-1 sm:gap-2">
+            <button type="button" onClick={() => setSearchOpen(!searchOpen)} aria-expanded={searchOpen} aria-label="Search services and guides" className="flex min-h-11 min-w-11 items-center justify-center rounded-md text-foreground/65 hover:bg-muted hover:text-foreground"><Search className="h-5 w-5" /></button>
+            <Link to="/book" className="button-primary hidden !min-h-10 !px-4 !py-2 sm:inline-flex"><CalendarDays className="h-4 w-4" />Book</Link>
+            <button type="button" onClick={() => setMobileOpen(true)} aria-label="Open menu" className="flex min-h-11 min-w-11 items-center justify-center rounded-md text-foreground lg:hidden"><Menu className="h-6 w-6" /></button>
+          </div>
+        </div>
+
+        <AnimatePresence>
+          {searchOpen && (
+            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden border-t border-border">
+              <div className="section-shell py-5">
+                <label htmlFor="site-search" className="sr-only">Search services and guides</label>
+                <div className="flex items-center rounded-md border border-input bg-background focus-within:ring-2 focus-within:ring-ring">
+                  <Search className="ml-4 h-5 w-5 text-muted-foreground" />
+                  <input id="site-search" autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Try “alignment”, “flat tire”, or “brakes”" className="min-h-12 flex-1 bg-transparent px-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none" />
+                  <button type="button" onClick={closeSearch} aria-label="Close search" className="flex min-h-11 min-w-11 items-center justify-center text-muted-foreground"><X className="h-5 w-5" /></button>
                 </div>
-              ))}
-              <Link to="/routes" onClick={() => setMobileMenuOpen(false)} className="block text-lg font-display font-bold text-foreground">Travel Routes</Link>
-              <Link to="/shop" onClick={() => setMobileMenuOpen(false)} className="block text-lg font-display font-bold text-foreground">Shop</Link>
+                {query.trim() && <div className="mt-4 grid max-h-[55vh] gap-5 overflow-y-auto md:grid-cols-2">
+                  <div><p className="eyebrow mb-2">Services</p>{results.services.map((service) => <button key={service.slug} type="button" onClick={() => go(service.path)} className="flex min-h-14 w-full items-center gap-3 rounded-md px-3 py-2 text-left hover:bg-muted"><MapPin className="h-4 w-4 text-primary" /><span className="text-sm font-medium">{service.name}</span></button>)}{!results.services.length && <p className="px-3 text-sm text-muted-foreground">No matching services.</p>}</div>
+                  <div><p className="eyebrow mb-2">Guides</p>{results.posts.map((post) => <button key={post.slug} type="button" onClick={() => go(`/blog/${post.slug}`)} className="flex min-h-14 w-full items-center gap-3 rounded-md px-3 py-2 text-left hover:bg-muted"><FileText className="h-4 w-4 shrink-0 text-primary" /><span className="line-clamp-2 text-sm font-medium">{post.title}</span></button>)}{!results.posts.length && <p className="px-3 text-sm text-muted-foreground">No matching guides.</p>}</div>
+                </div>}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+
+      <AnimatePresence>
+        {mobileOpen && <div className="fixed inset-0 z-[60] lg:hidden">
+          <button type="button" aria-label="Close menu" onClick={() => setMobileOpen(false)} className="absolute inset-0 bg-foreground/50 backdrop-blur-sm" />
+          <motion.aside initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }} transition={{ type: "spring", damping: 28, stiffness: 260 }} className="absolute inset-y-0 right-0 w-[min(88vw,380px)] overflow-y-auto bg-card p-6 shadow-2xl" aria-label="Mobile navigation">
+            <div className="flex items-center justify-between"><img src={logoAsset.url} alt="" className="h-16 w-16" /><button type="button" onClick={() => setMobileOpen(false)} aria-label="Close menu" className="flex min-h-11 min-w-11 items-center justify-center"><X className="h-6 w-6" /></button></div>
+            <nav className="mt-6 space-y-6">
+              <div><Link to="/services" onClick={() => setMobileOpen(false)} className="font-display text-2xl font-semibold">Services</Link><div className="mt-2 grid gap-1">{services.map((s) => <Link key={s.slug} to={s.path} onClick={() => setMobileOpen(false)} className="flex min-h-11 items-center border-b border-border/70 text-sm text-muted-foreground">{s.name}</Link>)}</div></div>
+              <div className="grid gap-1">{[{ to: "/blog", label: "Blog" }, { to: "/about", label: "About" }, ...companyLinks].map((l) => <Link key={l.to} to={l.to} onClick={() => setMobileOpen(false)} className="flex min-h-11 items-center border-b border-border/70 text-sm font-medium">{l.label}</Link>)}</div>
+              <Link to="/book" onClick={() => setMobileOpen(false)} className="button-primary w-full"><CalendarDays className="h-4 w-4" />Request appointment</Link>
+              <a href={BUSINESS.phoneHref} className="button-secondary w-full"><Phone className="h-4 w-4" />{BUSINESS.phoneDisplay}</a>
             </nav>
-          </motion.div>
-        )}
+          </motion.aside>
+        </div>}
       </AnimatePresence>
-    </header>
+    </>
   );
 };
 

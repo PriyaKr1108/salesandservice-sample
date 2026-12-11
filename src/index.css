@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -8,142 +8,75 @@
   :root {
     --background: 40 33% 96%;
     --foreground: 30 10% 15%;
-
     --card: 40 30% 98%;
     --card-foreground: 30 10% 15%;
-
     --popover: 40 30% 98%;
     --popover-foreground: 30 10% 15%;
-
-    --primary: 55 30% 42%;
+    --primary: 55 30% 34%;
     --primary-foreground: 40 33% 96%;
-
-    --secondary: 40 20% 80%;
+    --secondary: 40 20% 84%;
     --secondary-foreground: 30 10% 15%;
-
     --muted: 40 25% 91%;
-    --muted-foreground: 30 8% 45%;
-
+    --muted-foreground: 30 8% 38%;
     --accent: 40 30% 88%;
     --accent-foreground: 30 10% 20%;
-
-    --destructive: 0 84% 60%;
+    --destructive: 0 70% 42%;
     --destructive-foreground: 0 0% 100%;
-
-    --border: 40 20% 85%;
-    --input: 40 20% 85%;
-    --ring: 55 30% 42%;
-
+    --border: 40 18% 80%;
+    --input: 40 18% 75%;
+    --ring: 55 30% 34%;
     --radius: 0.5rem;
-
     --earth-dark: 30 15% 22%;
-    --earth-olive: 55 30% 42%;
+    --earth-olive: 55 30% 34%;
     --earth-sand: 40 33% 96%;
     --earth-cream: 40 35% 92%;
     --earth-warm: 30 40% 60%;
-
     --sidebar-background: 40 30% 97%;
     --sidebar-foreground: 30 10% 25%;
-    --sidebar-primary: 55 30% 42%;
+    --sidebar-primary: 55 30% 34%;
     --sidebar-primary-foreground: 40 33% 96%;
     --sidebar-accent: 40 30% 88%;
     --sidebar-accent-foreground: 30 10% 20%;
     --sidebar-border: 40 20% 85%;
-    --sidebar-ring: 55 30% 42%;
-  }
-
-  .dark {
-    --background: 30 15% 8%;
-    --foreground: 40 20% 90%;
-
-    --card: 30 15% 12%;
-    --card-foreground: 40 20% 90%;
-
-    --popover: 30 15% 12%;
-    --popover-foreground: 40 20% 90%;
-
-    --primary: 55 35% 50%;
-    --primary-foreground: 30 15% 8%;
-
-    --secondary: 40 15% 25%;
-    --secondary-foreground: 40 20% 90%;
-
-    --muted: 30 12% 18%;
-    --muted-foreground: 40 10% 55%;
-
-    --accent: 40 15% 20%;
-    --accent-foreground: 55 35% 60%;
-
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 0 0% 95%;
-
-    --border: 30 12% 22%;
-    --input: 30 12% 22%;
-    --ring: 55 35% 50%;
+    --sidebar-ring: 55 30% 34%;
   }
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-foreground font-sans antialiased; }
+  h1, h2, h3, h4, h5, h6 { font-family: 'Cormorant Garamond', serif; }
+  a, button, input, select, textarea { @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  ::selection { background: hsl(var(--primary) / 0.2); }
+}
 
-  body {
-    @apply bg-background text-foreground font-sans antialiased;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Cormorant Garamond', serif;
-  }
+@layer components {
+  .section-shell { @apply max-w-7xl mx-auto px-4 sm:px-6 md:px-8; }
+  .section-pad { @apply py-14 md:py-20; }
+  .eyebrow { @apply text-[11px] uppercase tracking-[0.22em] text-primary font-semibold; }
+  .display-title { @apply font-display font-semibold tracking-tight text-foreground; }
+  .button-primary { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90; }
+  .button-secondary { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-primary px-5 py-3 text-sm font-semibold text-primary transition hover:bg-primary hover:text-primary-foreground; }
+  .button-light { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-primary-foreground px-5 py-3 text-sm font-semibold text-foreground transition hover:bg-primary-foreground/90; }
 }
 
 @layer utilities {
-  .font-display {
-    font-family: 'Cormorant Garamond', serif;
+  .font-display { font-family: 'Cormorant Garamond', serif; }
+  .bg-earth-dark { background-color: hsl(var(--earth-dark)); }
+  .bg-earth-cream { background-color: hsl(var(--earth-cream)); }
+  .bg-earth-olive { background-color: hsl(var(--earth-olive)); }
+  .text-earth-olive { color: hsl(var(--earth-olive)); }
+  .text-earth-warm { color: hsl(var(--earth-warm)); }
+  .hero-vignette { background: linear-gradient(90deg, hsl(var(--foreground) / 0.90) 0%, hsl(var(--foreground) / 0.66) 42%, hsl(var(--foreground) / 0.12) 78%); }
+  .fine-grid {
+    background-image: linear-gradient(hsl(var(--primary-foreground) / 0.05) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary-foreground) / 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
   }
+}
 
-  .bg-earth-dark {
-    background-color: hsl(var(--earth-dark));
-  }
-
-  .bg-earth-cream {
-    background-color: hsl(var(--earth-cream));
-  }
-
-  .text-earth-olive {
-    color: hsl(var(--earth-olive));
-  }
-
-  .text-earth-warm {
-    color: hsl(var(--earth-warm));
-  }
-
-  .bg-earth-olive {
-    background-color: hsl(var(--earth-olive));
-  }
-
-  .border-earth-olive {
-    border-color: hsl(var(--earth-olive));
-  }
-
-  /* Stamp badge */
-  .stamp-badge {
-    width: 120px;
-    height: 120px;
-    border: 3px solid hsl(var(--earth-olive));
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    transform: rotate(-15deg);
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 700;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    line-height: 1.2;
-    color: hsl(var(--earth-olive));
-    padding: 0.5rem;
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

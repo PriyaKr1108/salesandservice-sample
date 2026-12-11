@@ -6,41 +6,43 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { lazy, Suspense } from "react";
 import Index from "./pages/Index";
 
-const Destinations = lazy(() => import("./pages/Destinations"));
-const ContinentPage = lazy(() => import("./pages/ContinentPage"));
-const CountryPage = lazy(() => import("./pages/CountryPage"));
-const ArticlePage = lazy(() => import("./pages/ArticlePage"));
-const RoutesPage = lazy(() => import("./pages/Routes"));
-const RouteDetailPage = lazy(() => import("./pages/RouteDetailPage"));
-const Shop = lazy(() => import("./pages/Shop"));
-const ProductDetailPage = lazy(() => import("./pages/ProductDetailPage"));
+const ServicesPage = lazy(() => import("./pages/ServicesPage"));
+const ServicePage = lazy(() => import("./pages/ServicePage"));
+const SpecialPage = lazy(() => import("./pages/SpecialPage"));
+const BlogPage = lazy(() => import("./pages/BlogPage"));
+const BlogPostPage = lazy(() => import("./pages/BlogPostPage"));
+const BookPage = lazy(() => import("./pages/BookPage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
-
-const Loading = () => (
-  <div className="min-h-screen flex items-center justify-center">
-    <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-  </div>
-);
+const Loading = () => <div className="flex min-h-[50vh] items-center justify-center" role="status"><span className="sr-only">Loading page</span><div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" /></div>;
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <Toaster />
-      <Sonner />
+      <Toaster /><Sonner />
       <BrowserRouter>
         <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/" element={<Index />} />
-            <Route path="/destinations" element={<Destinations />} />
-            <Route path="/destinations/:continent" element={<ContinentPage />} />
-            <Route path="/destinations/:continent/:country" element={<CountryPage />} />
-            <Route path="/article/:articleId" element={<ArticlePage />} />
-            <Route path="/routes" element={<RoutesPage />} />
-            <Route path="/routes/:routeId" element={<RouteDetailPage />} />
-            <Route path="/shop" element={<Shop />} />
-            <Route path="/shop/:productId" element={<ProductDetailPage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/tires" element={<ServicePage slug="tires" />} />
+            <Route path="/truck-tires" element={<ServicePage slug="truck-tires" />} />
+            <Route path="/services/suspension" element={<ServicePage slug="suspension" />} />
+            <Route path="/services/wheel-alignment" element={<ServicePage slug="wheel-alignment" />} />
+            <Route path="/services/brakes" element={<ServicePage slug="brakes" />} />
+            <Route path="/services/tire-repair" element={<ServicePage slug="tire-repair" />} />
+            <Route path="/services/auto-repair" element={<ServicePage slug="auto-repair" />} />
+            <Route path="/fleet" element={<SpecialPage kind="fleet" />} />
+            <Route path="/roadside-assistance" element={<SpecialPage kind="roadside" />} />
+            <Route path="/membership" element={<SpecialPage kind="membership" />} />
+            <Route path="/about" element={<SpecialPage kind="about" />} />
+            <Route path="/reviews" element={<SpecialPage kind="reviews" />} />
+            <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/:slug" element={<BlogPostPage />} />
+            <Route path="/book" element={<BookPage />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

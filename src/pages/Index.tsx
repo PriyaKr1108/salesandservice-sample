@@ -1,303 +1,87 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, ChevronLeft, ChevronRight, Search } from "lucide-react";
+import { ArrowRight, Phone, Star, Pause, Play, MapPin, Clock, ShieldCheck, Truck, Wrench } from "lucide-react";
 import Layout from "@/components/layout/Layout";
-import ArticleCard from "@/components/ArticleCard";
-import NewsletterSignup from "@/components/NewsletterSignup";
-import { continents, featuredArticles } from "@/data/destinations";
-
-import heroGreece from "@/assets/hero-greece.jpg";
-import heroDesert from "@/assets/hero-desert.jpg";
-import heroCamping from "@/assets/hero-camping.jpg";
-import worldMap from "@/assets/world-map.jpg";
-import bloggers from "@/assets/bloggers.jpg";
-import travelBooks from "@/assets/travel-books.jpg";
-
-const heroSlides = [
-  { image: heroGreece, alt: "Santorini Greece sunset", subtitle: "Van road trips around the world..." },
-  { image: heroDesert, alt: "Desert road trip adventure", subtitle: "Discover untouched landscapes..." },
-  { image: heroCamping, alt: "Coastal camping van life", subtitle: "Adventure awaits everywhere..." },
-];
-
-const continentTags = ["Africa", "Asia", "Europe", "Central America", "South America", "Oceania", "North America"];
-const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+import Seo from "@/components/Seo";
+import ServiceCard from "@/components/ServiceCard";
+import BlogCard from "@/components/BlogCard";
+import CtaSection from "@/components/CtaSection";
+import { getImage, logoAsset } from "@/assets/assets";
+import { homeHeroSlides } from "@/data/home";
+import { services } from "@/data/services";
+import { blogPosts } from "@/data/blog";
+import { BUSINESS } from "@/data/business";
 
 const Index = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
+  const [slide, setSlide] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const current = homeHeroSlides[slide];
+  const heroImage = getImage(current.imageKey);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, []);
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => setSlide((value) => (value + 1) % homeHeroSlides.length), 7000);
+    return () => window.clearInterval(timer);
+  }, [paused]);
 
   return (
     <Layout>
-      {/* Hero */}
-      <section className="relative h-[90vh] min-h-[600px] overflow-hidden">
-        {heroSlides.map((slide, i) => (
-          <div
-            key={i}
-            className={`absolute inset-0 transition-opacity duration-1000 ${i === currentSlide ? "opacity-100" : "opacity-0"}`}
-          >
-            <img src={slide.image} alt={slide.alt} className="w-full h-full object-cover" />
-          </div>
-        ))}
-        <div className="absolute inset-0 bg-gradient-to-b from-foreground/40 via-foreground/20 to-foreground/50" />
+      <Seo title="Tire Shop Detroit | Sales & Service Tire & Suspension" description="Detroit tire shop and auto repair on Van Dyke. New and used tires, alignments, brakes, suspension, truck service, and semi-truck tire road service." path="/" image={heroImage.url} schema={[{ "@type": "WebPage", name: "Detroit tire shop and auto repair", url: "/" }]} />
 
-        {/* Stamp badge */}
-        <div className="absolute top-8 right-8 md:top-12 md:right-16 stamp-badge text-primary-foreground border-primary-foreground/60 hidden md:flex">
-          <span>We Are<br/>Travellers<br/>Est. 2013</span>
-        </div>
-
-        <div className="relative h-full flex flex-col justify-end pb-20 px-6 md:px-16 max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <p className="text-primary-foreground/60 text-xs uppercase tracking-[0.3em] mb-3 font-medium">We Are Travellers</p>
-            <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold text-primary-foreground tracking-tight mb-4 max-w-3xl italic leading-[1.1]">
-              Van road trips around the world, we've got you covered
-            </h1>
-            <p className="text-primary-foreground/70 text-xs uppercase tracking-[0.2em] mb-6">Where do you want to go?</p>
-            <div className="flex items-center max-w-sm bg-card/90 backdrop-blur rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-primary">
-              <input
-                type="text"
-                placeholder="Search..."
-                className="flex-1 bg-transparent pl-4 pr-2 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none text-sm"
-              />
-              <button className="flex items-center justify-center w-10 h-10 bg-primary text-primary-foreground rounded-md m-0.5 hover:bg-primary/90 transition-colors shrink-0">
-                <Search className="w-4 h-4" />
-              </button>
-            </div>
+      <section className="relative h-[46vh] min-h-[380px] max-h-[520px] overflow-hidden bg-earth-dark" aria-roledescription="carousel" aria-label="Featured shop services">
+        {homeHeroSlides.map((item, index) => { const image = getImage(item.imageKey); return <img key={item.imageKey} src={image.url} alt={index === slide ? image.alt : ""} width="1280" height="720" className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${index === slide ? "opacity-100" : "opacity-0"}`} />; })}
+        <div className="absolute inset-0 hero-vignette" /><div className="absolute inset-0 fine-grid opacity-40" />
+        <div className="section-shell relative flex h-full flex-col justify-center pb-14 pt-6">
+          <motion.div key={slide} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }} className="max-w-2xl">
+            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-primary-foreground/65">{current.eyebrow}</p>
+            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold leading-[0.98] tracking-tight text-primary-foreground">{current.title}</h1>
+            <p className="mt-4 max-w-xl text-sm md:text-base leading-relaxed text-primary-foreground/80">{current.text}</p>
+            <div className="mt-6 flex flex-wrap gap-3"><Link to="/book" className="button-light">Request appointment <ArrowRight className="h-4 w-4" /></Link><a href={BUSINESS.phoneHref} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-primary-foreground/45 px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary-foreground/10"><Phone className="h-4 w-4" />Call {BUSINESS.phoneDisplay}</a></div>
           </motion.div>
         </div>
-
-        {/* Wavy bottom edge */}
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
-            <path d="M0 30C240 60 480 0 720 30C960 60 1200 0 1440 30V60H0V30Z" fill="hsl(40, 33%, 96%)" />
-          </svg>
+        <div className="section-shell absolute inset-x-0 bottom-4 flex items-center justify-between">
+          <div className="flex gap-2" aria-label="Choose hero slide">{homeHeroSlides.map((item, index) => <button key={item.imageKey} type="button" onClick={() => setSlide(index)} aria-label={`Show slide ${index + 1}: ${item.eyebrow}`} aria-current={index === slide} className={`flex h-11 w-11 items-center justify-center after:h-1.5 after:rounded-full after:transition-all ${index === slide ? "after:w-8 after:bg-primary-foreground" : "after:w-4 after:bg-primary-foreground/40"}`} />)}</div>
+          <button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? "Play hero slideshow" : "Pause hero slideshow"} className="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">{paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}</button>
         </div>
       </section>
 
-      {/* Featured Articles */}
-      <section className="max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-20">
-        <div className="text-center mb-12">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-2 font-medium">
-            All the tips you need for your next trip
-          </p>
-          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground italic">
-            Discover our latest travel tips
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {featuredArticles.map((article, i) => (
-            <motion.div
-              key={article.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.15, duration: 0.5 }}
-            >
-              <ArticleCard article={article} />
-            </motion.div>
-          ))}
+      <section className="border-b border-border bg-card" aria-label="Shop facts">
+        <div className="section-shell grid divide-y divide-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+          <a href={BUSINESS.mapUrl} target="_blank" rel="noreferrer" className="flex items-center gap-4 py-5 sm:pr-5"><Star className="h-6 w-6 text-primary" /><span><strong className="block text-sm">4.6 on Google</strong><span className="text-xs text-muted-foreground">120 reviews · checked Dec 2026</span></span></a>
+          <div className="flex items-center gap-4 py-5 sm:px-5"><ShieldCheck className="h-6 w-6 text-primary" /><span><strong className="block text-sm">50+ years in Detroit</strong><span className="text-xs text-muted-foreground">Locally and family operated</span></span></div>
+          <div className="flex items-center gap-4 py-5 sm:pl-5"><Truck className="h-6 w-6 text-primary" /><span><strong className="block text-sm">24-hour semi tire service</strong><span className="text-xs text-muted-foreground">Road calls confirmed by phone</span></span></div>
         </div>
       </section>
 
-      {/* Where to Next - World Map */}
-      <section className="relative py-24 overflow-hidden">
-        <img src={worldMap} alt="World map" className="absolute inset-0 w-full h-full object-cover opacity-20" />
-        <div className="absolute inset-0 bg-earth-dark/90" />
-        <div className="relative max-w-7xl mx-auto px-4 md:px-8 text-center">
-          {/* Small stamp */}
-          <div className="stamp-badge text-primary-foreground/60 border-primary-foreground/30 mx-auto mb-6 w-16 h-16 text-[8px]">
-            <span>Where<br/>To Next</span>
-          </div>
-          <p className="text-primary-foreground/50 text-[10px] uppercase tracking-[0.3em] mb-2">Where to next?</p>
-          <h2 className="font-display text-3xl md:text-5xl font-bold text-primary-foreground mb-10 italic">
-            Choose your adventure
-          </h2>
-          <div className="flex flex-wrap justify-center gap-3 mb-8">
-            {continentTags.map((tag) => (
-              <Link
-                key={tag}
-                to={`/destinations/${tag.toLowerCase().replace(/ /g, "-")}`}
-                className="bg-primary-foreground/10 border border-primary-foreground/20 text-primary-foreground/80 px-6 py-2 rounded-full text-xs font-medium tracking-wide hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all"
-              >
-                {tag}
-              </Link>
-            ))}
-          </div>
-        </div>
+      <section className="section-shell section-pad">
+        <div className="mb-9 flex flex-col justify-between gap-4 md:flex-row md:items-end"><div><p className="eyebrow mb-2">Repair starts with the right inspection</p><h2 className="display-title text-3xl md:text-5xl">What does your vehicle need?</h2></div><Link to="/services" className="button-secondary self-start md:self-auto">All services <ArrowRight className="h-4 w-4" /></Link></div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{services.map((service, index) => <motion.div key={service.slug} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: (index % 3) * 0.08 }}><ServiceCard service={service} /></motion.div>)}</div>
       </section>
 
-      {/* Travel Promotion */}
-      <section className="max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-24">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-2 font-medium">Traveling solo together</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4 italic leading-snug">
-              Book your adventure trip this week and receive up to €250 discount
-            </h2>
-            <p className="text-muted-foreground leading-relaxed mb-6 text-sm">
-              Love adventure, making friends, but want to travel solo? Explorer Tours makes it easy to book solo trips and meet amazing people along the way. Whether you're heading to Iceland or Thailand, there's a group adventure waiting for you.
-            </p>
-            <Link
-              to="/routes"
-              className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-md font-semibold text-sm hover:opacity-90 transition"
-            >
-              Explore trips <ArrowRight className="w-4 h-4" />
-            </Link>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="rounded-lg overflow-hidden shadow-md"
-          >
-            <img src={heroDesert} alt="Adventure trip promotion" className="w-full h-80 object-cover" />
-          </motion.div>
-        </div>
-      </section>
-
-      {/* About / Meet the Team */}
       <section className="bg-earth-cream">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-24">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="order-2 md:order-1 relative">
-              <motion.img
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                src={bloggers}
-                alt="The We Are Travellers team"
-                className="rounded-lg shadow-md w-full h-96 object-cover"
-              />
-              {/* Team member badges */}
-              <div className="absolute -top-4 -right-4 bg-card rounded-full w-20 h-20 shadow-lg flex flex-col items-center justify-center text-center border-2 border-border">
-                <span className="text-[9px] font-medium text-muted-foreground">Travel Blogger</span>
-                <span className="text-xs font-bold text-foreground font-display">Michael</span>
-              </div>
-              <div className="absolute -bottom-4 -left-4 bg-card rounded-full w-20 h-20 shadow-lg flex flex-col items-center justify-center text-center border-2 border-border">
-                <span className="text-[9px] font-medium text-muted-foreground">Founder</span>
-                <span className="text-xs font-bold text-foreground font-display">Sarah</span>
-              </div>
-            </div>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="order-1 md:order-2"
-            >
-              <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-2 font-medium">Meet the Team</p>
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4 italic">
-                We are We Are Travellers
-              </h2>
-              <p className="text-muted-foreground leading-relaxed mb-4 text-sm">
-                After a world journey in an old Land Cruiser through South America and exploring remote regions of Europe, we decided to share our passion for travel with fellow adventurers. Since 2013, we've been writing about our discoveries.
-              </p>
-              <p className="text-muted-foreground leading-relaxed mb-6 text-sm">
-                Our team of travel bloggers now spans the globe — from desert road trips to Arctic adventures, we've got you covered.
-              </p>
-              <Link
-                to="/destinations"
-                className="inline-flex items-center gap-2 border border-primary text-primary px-6 py-2.5 rounded-full font-semibold text-sm hover:bg-primary hover:text-primary-foreground transition-all"
-              >
-                Read more about us <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </motion.div>
-          </div>
+        <div className="section-shell section-pad grid items-center gap-10 md:grid-cols-2">
+          <div className="overflow-hidden rounded-lg"><img src={getImage("about").url} alt={getImage("about").alt} width="1280" height="720" loading="lazy" className="aspect-[4/3] w-full object-cover" /></div>
+          <div><p className="eyebrow mb-2">On Van Dyke since the early years</p><h2 className="display-title text-3xl md:text-5xl">Big enough for the work. Small enough to listen.</h2><p className="mt-5 text-sm md:text-base leading-relaxed text-muted-foreground">Sales & Service is a second-generation, family-operated truck and auto repair shop. For more than 50 years, the focus has stayed simple: understand the vehicle, explain the work, and help drivers get back on the road.</p><div className="mt-6 flex flex-wrap gap-3"><Link to="/about" className="button-primary">Our story <ArrowRight className="h-4 w-4" /></Link><a href={BUSINESS.directionsUrl} target="_blank" rel="noreferrer" className="button-secondary"><MapPin className="h-4 w-4" />Directions</a></div></div>
         </div>
       </section>
 
-      {/* Travel Books */}
+      <section className="section-shell section-pad">
+        <div className="mb-9"><p className="eyebrow mb-2">Beyond the repair bay</p><h2 className="display-title text-3xl md:text-4xl">Support for work and the road ahead</h2></div>
+        <div className="grid gap-6 md:grid-cols-3">
+          {[{ key: "fleet", to: "/fleet", title: "Fleet service", text: "Auto and truck repair with a clear inspection and authorization process." },{ key: "roadside", to: "/roadside-assistance", title: "Semi road service", text: "24-hour road service for semi-truck tire repairs. Call for coverage." },{ key: "maintenance", to: "/membership", title: "Maintenance membership", text: "Ask about current enrollment, benefits, and terms for routine care." }].map((item) => <Link key={item.to} to={item.to} className="group overflow-hidden rounded-lg border border-border bg-card"><img src={getImage(item.key).url} alt={getImage(item.key).alt} width="1280" height="720" loading="lazy" className="aspect-[16/9] w-full object-cover transition duration-500 group-hover:scale-105" /><div className="p-5"><h3 className="font-display text-2xl font-semibold">{item.title}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-primary">Learn more <ArrowRight className="h-4 w-4" /></span></div></Link>)}
+        </div>
+      </section>
+
       <section className="bg-muted">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-24">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-2 font-medium">Our Books</p>
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-4 italic">
-                Want the very best travel tips?
-              </h2>
-              <p className="text-muted-foreground leading-relaxed mb-6 text-sm">
-                We've distilled years of travel experience into comprehensive guidebooks. Packed with insider tips, hidden gems, and practical advice for your next adventure.
-              </p>
-              <Link
-                to="/shop"
-                className="inline-flex items-center gap-2 border border-primary text-primary px-6 py-2.5 rounded-full font-semibold text-sm hover:bg-primary hover:text-primary-foreground transition-all"
-              >
-                Browse our guides <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
-            <div className="rounded-lg overflow-hidden shadow-md">
-              <img src={travelBooks} alt="Travel guide books" className="w-full h-80 object-cover" />
-            </div>
-          </div>
+        <div className="section-shell section-pad">
+          <div className="mb-9 flex flex-col justify-between gap-4 md:flex-row md:items-end"><div><p className="eyebrow mb-2">The Blog</p><h2 className="display-title text-3xl md:text-4xl">Useful answers before the warning light wins</h2><p className="mt-3 max-w-xl text-sm text-muted-foreground">Clear guidance for the tire, brake, alignment, and suspension problems Detroit drivers face.</p></div><Link to="/blog" className="button-secondary self-start">Read the Blog <ArrowRight className="h-4 w-4" /></Link></div>
+          <div className="grid gap-6 md:grid-cols-3">{blogPosts.slice(0, 3).map((post) => <BlogCard key={post.slug} post={post} />)}</div>
         </div>
       </section>
 
-      {/* Popular Destinations by Continent */}
-      <section className="max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-24">
-        <div className="text-center mb-12">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-2 font-medium">Have you been here before?</p>
-        </div>
-        <div className="grid md:grid-cols-2 gap-12">
-          {continents.slice(0, 4).map((continent) => (
-            <div key={continent.slug} className="bg-card rounded-lg p-6 border border-border">
-              <h3 className="font-display text-2xl font-bold text-foreground mb-1 italic">{continent.name}</h3>
-              <ul className="space-y-3 mt-4">
-                {continent.countries.slice(0, 3).map((country) => (
-                  <li key={country.slug} className="flex items-start gap-3">
-                    <span className="text-primary font-display font-bold text-sm uppercase tracking-wide mt-0.5 min-w-[80px]">{country.name}</span>
-                    <span className="text-xs text-muted-foreground leading-relaxed">
-                      {country.articles[0]?.title}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <Link
-                to={`/destinations/${continent.slug}`}
-                className="inline-flex items-center gap-1 text-primary font-semibold text-xs mt-5 border border-primary rounded-full px-4 py-1.5 hover:bg-primary hover:text-primary-foreground transition-all"
-              >
-                See all in {continent.name} <ArrowRight className="w-3 h-3" />
-              </Link>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* When to Travel */}
-      <section className="border-t border-border">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-20">
-          <div className="text-center mb-10">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground mb-2 font-medium">When do you want to travel?</p>
-          </div>
-          <div className="flex flex-wrap justify-center gap-2">
-            {months.map((month) => (
-              <button
-                key={month}
-                className="px-5 py-2 rounded-full border border-border text-xs font-medium text-muted-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all tracking-wide"
-              >
-                {month}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Newsletter */}
-      <section className="max-w-7xl mx-auto px-4 md:px-8 pb-16 md:pb-24">
-        <NewsletterSignup />
-      </section>
+      <section className="section-shell py-10"><div className="flex flex-col items-start justify-between gap-6 rounded-lg border border-border bg-card p-6 md:flex-row md:items-center"><div className="flex items-start gap-4"><img src={logoAsset.url} alt="" className="h-16 w-16 object-contain" /><div><p className="eyebrow">Weekday shop hours</p><h2 className="mt-1 font-display text-2xl font-semibold">Monday–Friday, 9 AM–5 PM</h2><p className="mt-1 flex items-center gap-2 text-sm text-muted-foreground"><Clock className="h-4 w-4" />Closed Saturday and Sunday</p></div></div><a href={BUSINESS.phoneHref} className="button-primary"><Phone className="h-4 w-4" />{BUSINESS.phoneDisplay}</a></div></section>
+      <CtaSection />
     </Layout>
   );
 };
