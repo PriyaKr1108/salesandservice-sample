@@ -1,5 +1,7 @@
 # Website build roadmap
 
+- [x] Fix the uploaded Cloudflare deployment failure and verify frozen dependency install, production build, Cloudflare dry-run, tests, and production navigation
+
 - [x] Verify shop facts, keyword mapping, and uploaded skill requirements
 - [x] Create logo concepts and auto repair imagery; user selected the suspension shield
 - [x] Build the token-based design system and shared layout

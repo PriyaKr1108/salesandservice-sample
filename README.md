@@ -24,3 +24,20 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Deploy to Cloudflare Workers from GitHub
+
+Use the repository root as the root directory, `npm run build` as the build
+command, and `npx wrangler deploy` as the deploy command. The checked-in
+`wrangler.jsonc` explicitly deploys `dist` as a static site, without requiring
+Wrangler's automatic Vite framework setup or a Vite major-version upgrade.
+Its single-page application fallback supports direct visits to `/book`,
+service pages, and blog articles.
+
+To validate locally without uploading or publishing:
+
+```sh
+bun install --frozen-lockfile
+npm run build
+bunx wrangler deploy --dry-run
+```
