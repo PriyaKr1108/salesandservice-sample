@@ -1,5 +1,8 @@
 # Website build roadmap
 
+- [x] Fix logo and photo loading on Render; all 12 asset URLs, 27 pages, and the mobile menu verified
+- [x] Confirm the deployed Render site uses broken relative asset paths; updated deployment awaits Render redeploy
+
 - [x] Fix the uploaded Cloudflare deployment failure and verify frozen dependency install, production build, Cloudflare dry-run, tests, and production navigation
 
 - [x] Verify shop facts, keyword mapping, and uploaded skill requirements

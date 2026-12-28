@@ -11,7 +11,14 @@ import roadside from "./roadside-truck.webp.asset.json";
 import about from "./about-workshop.webp.asset.json";
 import maintenance from "./maintenance-plan.webp.asset.json";
 
-export const logoAsset = logoShield;
+// Asset paths are served by Lovable, not by external hosts such as Render.
+// Keep the generated pointers intact and resolve them against the public host.
+export const resolveAssetUrl = (url: string) =>
+  url.startsWith("/__l5e/assets-v1/")
+    ? new URL(url, "https://salesandservice-sample.lovable.app").href
+    : url;
+
+export const logoAsset = { ...logoShield, url: resolveAssetUrl(logoShield.url) };
 
 const images: Record<string, { url: string; alt: string }> = {
   alignment: { url: alignment.url, alt: "SUV with alignment targets on a wheel-alignment rack" },
@@ -27,4 +34,7 @@ const images: Record<string, { url: string; alt: string }> = {
   maintenance: { url: maintenance.url, alt: "Four wheels arranged beside a lift for tire rotation" },
 };
 
-export const getImage = (key: string) => images[key] || images.alignment;
+export const getImage = (key: string) => {
+  const image = images[key] || images.alignment;
+  return { ...image, url: resolveAssetUrl(image.url) };
+};
